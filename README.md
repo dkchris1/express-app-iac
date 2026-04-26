@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains the Infrastructure as Code (IaC) for deploying the application to AWS using CDK for Terraform (CDKTF).
+This repository contains infrastructure as code (IaC) defined using CDK for Terraform (TypeScript). It provisions AWS resources required to deploy a containerized application, including ECS Fargate, Application Load Balancer, Route53, HTTPS via ACM, and remote Terraform state using S3 and DynamoDB.
 
 ---
 
@@ -67,7 +67,7 @@ Type:
 
 ## CI/CD Deployment
 
-Infrastructure is automatically deployed via GitHub Actions.
+Infrastructure is automatically deployed via GitHub Actions (from the main integration repository).
 
 Workflow:
 
@@ -80,11 +80,9 @@ Authentication is handled using GitHub OIDC. No AWS credentials are stored.
 
 ---
 
-## GitHub Secrets Required
+## Required Environment Variables
 
-AWS_ROLE_ARN  
 AWS_REGION  
-ECR_REPOSITORY  
 APP_NAME  
 ENVIRONMENT  
 ACM_CERTIFICATE_ARN  
@@ -106,10 +104,10 @@ TF_STATE_KEY
 
 ## Design Decisions
 
-- CDKTF for TypeScript IaC  
-- ECS Fargate for serverless containers  
-- ALB for routing and HTTPS  
-- Remote state for safe Terraform operations  
+- CDKTF for TypeScript-based IaC  
+- ECS Fargate for serverless container deployment  
+- Application Load Balancer for routing and HTTPS termination  
+- Remote state (S3 + DynamoDB) for safe Terraform operations  
 
 ---
 
