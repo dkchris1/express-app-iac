@@ -1,0 +1,7 @@
+{
+  "language": "typescript",
+  "app": "npx ts-node main.ts",
+  "projectId": "tv-devops-assessment-iac",
+  "sendCrashReports": false,
+  "terraformProviders": ["aws@~> 5.0"]
+}
